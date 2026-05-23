@@ -1,0 +1,217 @@
+2026-05-11 23:33:09.758 | INFO     | __main__:main:61 - Args: Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/SU-T.py', fp16=True, fuse=True, trt=False, test=True, speed=False, opts=[], ckpt='Checkpoint.pth.tar', conf=0.1, nms=0.7, tsize=None, seed=None, track_thresh=0.6, iou_thresh=0.25, min_hits=3, inertia=0.05, deltat=3, track_buffer=30, match_thresh=0.9, min_box_area=100, gt_type='_val_half', mot20=False, public=False, asso='fishiou', use_byte=True, TCM_first_step=True, TCM_byte_step=True, TCM_first_step_weight=1.0, TCM_byte_step_weight=1.0, with_reid=False, EG_weight_high_score=0.0, EG_weight_low_score=0.0, low_thresh=0.1, high_score_matching_thresh=0.8, low_score_matching_thresh=0.5, alpha=0.8, with_fastreid=False, fast_reid_config='fast_reid/configs/CUHKSYSU_DanceTrack/sbs_S50.yml', fast_reid_weights='fast_reid/logs/CUHKSYSU_DanceTrack/sbs_S50/model_final.pth', with_longterm_reid=False, longterm_reid_weight=0.0, longterm_reid_weight_low=0.0, with_longterm_reid_correction=False, longterm_reid_correction_thresh=1.0, longterm_reid_correction_thresh_low=1.0, longterm_bank_length=30, adapfs=False, ECC=False, raw_results_path='exps/permatrack_kitti_test/', out_path=None, dataset='mft25', hp=False, demo_type='image', path='./videos/demo.mp4', demo_dancetrack=False, camid=0, save_result=False, aspect_ratio_thresh=1.6, device='gpu')
+2026-05-11 23:33:10.312 | INFO     | __main__:main:71 - Model Summary: Params: 99.00M, Gflops: 793.21
+2026-05-11 23:33:10.312 | INFO     | yolox.data.datasets.mot:__init__:41 - loading annotations into memory...
+2026-05-11 23:33:10.336 | INFO     | yolox.data.datasets.mot:__init__:41 - Done (t=0.02s)
+2026-05-11 23:33:10.336 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-05-11 23:33:10.337 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-05-11 23:33:10.587 | INFO     | __main__:main:92 - loading checkpoint
+2026-05-11 23:33:11.101 | INFO     | __main__:main:97 - loaded checkpoint done.
+2026-05-11 23:33:11.101 | INFO     | __main__:main:103 - 	Fusing model...
+2026-05-11 23:33:28.037 | ERROR    | yolox.core.launch:launch:90 - An error has been caught in function 'launch', process 'MainProcess' (20932), thread 'MainThread' (18316):
+Traceback (most recent call last):
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 151, in <module>
+    launch(
+    └ <function launch at 0x000001850A3167A0>
+
+> File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\core\launch.py", line 90, in launch
+    main_func(*args)
+    │          └ (╒═══════════════════════╤══════════════════════════════════════════════════════════════════════════════════════════════╕
+    │            │ k...
+    └ <function main at 0x0000018518AE3560>
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 122, in main
+    *_, summary = evaluator.evaluate_su_t(
+                  │         └ <function MOTEvaluator.evaluate_su_t at 0x0000018516B4FD80>
+                  └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x0000018521446150>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\evaluators\mot_evaluator.py", line 634, in evaluate_su_t
+    tracker = su_t(args, det_thresh=self.args.track_thresh, iou_threshold=self.args.iou_thresh,
+                   │                │    │    │                           │    │    └ 0.25
+                   │                │    │    │                           │    └ Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devic...
+                   │                │    │    │                           └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x0000018521446150>
+                   │                │    │    └ 0.6
+                   │                │    └ Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devic...
+                   │                └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x0000018521446150>
+                   └ Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devic...
+
+NameError: name 'su_t' is not defined
+2026-05-11 23:34:00.640 | INFO     | __main__:main:61 - Args: Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/SU-T.py', fp16=True, fuse=True, trt=False, test=True, speed=False, opts=[], ckpt='Checkpoint.pth.tar', conf=0.1, nms=0.7, tsize=None, seed=None, track_thresh=0.6, iou_thresh=0.25, min_hits=3, inertia=0.05, deltat=3, track_buffer=30, match_thresh=0.9, min_box_area=100, gt_type='_val_half', mot20=False, public=False, asso='fishiou', use_byte=True, TCM_first_step=True, TCM_byte_step=True, TCM_first_step_weight=1.0, TCM_byte_step_weight=1.0, with_reid=False, EG_weight_high_score=0.0, EG_weight_low_score=0.0, low_thresh=0.1, high_score_matching_thresh=0.8, low_score_matching_thresh=0.5, alpha=0.8, with_fastreid=False, fast_reid_config='fast_reid/configs/CUHKSYSU_DanceTrack/sbs_S50.yml', fast_reid_weights='fast_reid/logs/CUHKSYSU_DanceTrack/sbs_S50/model_final.pth', with_longterm_reid=False, longterm_reid_weight=0.0, longterm_reid_weight_low=0.0, with_longterm_reid_correction=False, longterm_reid_correction_thresh=1.0, longterm_reid_correction_thresh_low=1.0, longterm_bank_length=30, adapfs=False, ECC=False, raw_results_path='exps/permatrack_kitti_test/', out_path=None, dataset='mft25', hp=False, demo_type='image', path='./videos/demo.mp4', demo_dancetrack=False, camid=0, save_result=False, aspect_ratio_thresh=1.6, device='gpu')
+2026-05-11 23:34:01.217 | INFO     | __main__:main:71 - Model Summary: Params: 99.00M, Gflops: 793.21
+2026-05-11 23:34:01.217 | INFO     | yolox.data.datasets.mot:__init__:41 - loading annotations into memory...
+2026-05-11 23:34:01.231 | INFO     | yolox.data.datasets.mot:__init__:41 - Done (t=0.01s)
+2026-05-11 23:34:01.232 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-05-11 23:34:01.233 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-05-11 23:34:01.402 | INFO     | __main__:main:92 - loading checkpoint
+2026-05-11 23:34:01.869 | INFO     | __main__:main:97 - loaded checkpoint done.
+2026-05-11 23:34:01.869 | INFO     | __main__:main:103 - 	Fusing model...
+2026-05-11 23:34:18.966 | ERROR    | yolox.core.launch:launch:90 - An error has been caught in function 'launch', process 'MainProcess' (3188), thread 'MainThread' (17504):
+Traceback (most recent call last):
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\trackers\SUT_UKF.py", line 359, in update
+    trk[:] = [pos[0][0], pos[0][1], pos[0][2], pos[0][3], kalman_score, simple_score[0]]
+    │         │          │          │          │          │             └ np.float32(0.6)
+    │         │          │          │          │          └ array([0.86651111])
+    │         │          │          │          └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │         │          │          │                    8.66511106e-01]])
+    │         │          │          └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │         │          │                    8.66511106e-01]])
+    │         │          └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │         │                    8.66511106e-01]])
+    │         └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │                   8.66511106e-01]])
+    └ array([0., 0., 0., 0., 0., 0.])
+
+IndexError: invalid index to scalar variable.
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 151, in <module>
+    launch(
+    └ <function launch at 0x0000018CF6D567A0>
+
+> File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\core\launch.py", line 90, in launch
+    main_func(*args)
+    │          └ (╒═══════════════════════╤══════════════════════════════════════════════════════════════════════════════════════════════╕
+    │            │ k...
+    └ <function main at 0x0000018C85633560>
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 122, in main
+    *_, summary = evaluator.evaluate_su_t(
+                  │         └ <function MOTEvaluator.evaluate_su_t at 0x0000018C8363FBA0>
+                  └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x0000018C856B13D0>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\evaluators\mot_evaluator.py", line 671, in evaluate_su_t
+    online_targets = tracker.update(outputs[0], info_imgs, self.img_size)
+                     │       │      │           │          │    └ (800, 1440)
+                     │       │      │           │          └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x0000018C856B13D0>
+                     │       │      │           └ [tensor([1080]), tensor([1920]), tensor([2]), tensor([1]), ['BT-002\\img1\\000002.jpg']]
+                     │       │      └ [tensor([[9.8600e+02, 3.1250e+02, 1.0590e+03, 4.6550e+02, 9.8877e-01, 8.7354e-01,
+                     │       │                 0.0000e+00],
+                     │       │                [6.5000e+02, ...
+                     │       └ <function SU_T.update at 0x0000018C8363DEE0>
+                     └ <trackers.SUT_UKF.SU_T object at 0x0000018C856A7450>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\trackers\SUT_UKF.py", line 361, in update
+    trk[:] = [pos[0][0], pos[0][1], pos[0][2], pos[0][3], kalman_score, simple_score]
+    │         │          │          │          │          │             └ np.float32(0.6)
+    │         │          │          │          │          └ array([0.86651111])
+    │         │          │          │          └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │         │          │          │                    8.66511106e-01]])
+    │         │          │          └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │         │          │                    8.66511106e-01]])
+    │         │          └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │         │                    8.66511106e-01]])
+    │         └ array([[1.33110004e+03, 4.23225025e+02, 1.42964996e+03, 6.27075024e+02,
+    │                   8.66511106e-01]])
+    └ array([0., 0., 0., 0., 0., 0.])
+
+ValueError: setting an array element with a sequence. The requested array would exceed the maximum number of dimension of 1.
+2026-05-11 23:35:09.427 | INFO     | __main__:main:61 - Args: Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/SU-T.py', fp16=True, fuse=True, trt=False, test=True, speed=False, opts=[], ckpt='Checkpoint.pth.tar', conf=0.1, nms=0.7, tsize=None, seed=None, track_thresh=0.6, iou_thresh=0.25, min_hits=3, inertia=0.05, deltat=3, track_buffer=30, match_thresh=0.9, min_box_area=100, gt_type='_val_half', mot20=False, public=False, asso='fishiou', use_byte=True, TCM_first_step=True, TCM_byte_step=True, TCM_first_step_weight=1.0, TCM_byte_step_weight=1.0, with_reid=False, EG_weight_high_score=0.0, EG_weight_low_score=0.0, low_thresh=0.1, high_score_matching_thresh=0.8, low_score_matching_thresh=0.5, alpha=0.8, with_fastreid=False, fast_reid_config='fast_reid/configs/CUHKSYSU_DanceTrack/sbs_S50.yml', fast_reid_weights='fast_reid/logs/CUHKSYSU_DanceTrack/sbs_S50/model_final.pth', with_longterm_reid=False, longterm_reid_weight=0.0, longterm_reid_weight_low=0.0, with_longterm_reid_correction=False, longterm_reid_correction_thresh=1.0, longterm_reid_correction_thresh_low=1.0, longterm_bank_length=30, adapfs=False, ECC=False, raw_results_path='exps/permatrack_kitti_test/', out_path=None, dataset='mft25', hp=False, demo_type='image', path='./videos/demo.mp4', demo_dancetrack=False, camid=0, save_result=False, aspect_ratio_thresh=1.6, device='gpu')
+2026-05-11 23:35:10.017 | INFO     | __main__:main:71 - Model Summary: Params: 99.00M, Gflops: 793.21
+2026-05-11 23:35:10.018 | INFO     | yolox.data.datasets.mot:__init__:41 - loading annotations into memory...
+2026-05-11 23:35:10.032 | INFO     | yolox.data.datasets.mot:__init__:41 - Done (t=0.01s)
+2026-05-11 23:35:10.032 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-05-11 23:35:10.033 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-05-11 23:35:10.204 | INFO     | __main__:main:92 - loading checkpoint
+2026-05-11 23:35:10.671 | INFO     | __main__:main:97 - loaded checkpoint done.
+2026-05-11 23:35:10.671 | INFO     | __main__:main:103 - 	Fusing model...
+2026-05-11 23:36:01.848 | ERROR    | yolox.core.launch:launch:90 - An error has been caught in function 'launch', process 'MainProcess' (11456), thread 'MainThread' (20008):
+Traceback (most recent call last):
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 151, in <module>
+    launch(
+    └ <function launch at 0x00000264778367A0>
+
+> File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\core\launch.py", line 90, in launch
+    main_func(*args)
+    │          └ (╒═══════════════════════╤══════════════════════════════════════════════════════════════════════════════════════════════╕
+    │            │ k...
+    └ <function main at 0x0000026406063560>
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 122, in main
+    *_, summary = evaluator.evaluate_su_t(
+                  │         └ <function MOTEvaluator.evaluate_su_t at 0x0000026404077D80>
+                  └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x000002640E84AE10>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\evaluators\mot_evaluator.py", line 640, in evaluate_su_t
+    write_results_no_score(result_filename, results)
+    │                      │                └ [(1, [[np.float64(741.1499942681073), np.float64(371.5875086091056), np.float64(205.20001146378536), np.float64(124.199982781...
+    │                      └ './YOLOX_outputs\\mft25_test\\mft25_test_test\\BT-002\\img1\\000493.jpg.txt'
+    └ <function write_results_no_score at 0x0000026404077420>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\utils\utils.py", line 24, in write_results_no_score
+    with open(filename, 'w') as f:
+              └ './YOLOX_outputs\\mft25_test\\mft25_test_test\\BT-002\\img1\\000493.jpg.txt'
+
+FileNotFoundError: [Errno 2] No such file or directory: './YOLOX_outputs\\mft25_test\\mft25_test_test\\BT-002\\img1\\000493.jpg.txt'
+2026-05-11 23:37:01.203 | INFO     | __main__:main:61 - Args: Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/SU-T.py', fp16=True, fuse=True, trt=False, test=True, speed=False, opts=[], ckpt='Checkpoint.pth.tar', conf=0.1, nms=0.7, tsize=None, seed=None, track_thresh=0.6, iou_thresh=0.25, min_hits=3, inertia=0.05, deltat=3, track_buffer=30, match_thresh=0.9, min_box_area=100, gt_type='_val_half', mot20=False, public=False, asso='fishiou', use_byte=True, TCM_first_step=True, TCM_byte_step=True, TCM_first_step_weight=1.0, TCM_byte_step_weight=1.0, with_reid=False, EG_weight_high_score=0.0, EG_weight_low_score=0.0, low_thresh=0.1, high_score_matching_thresh=0.8, low_score_matching_thresh=0.5, alpha=0.8, with_fastreid=False, fast_reid_config='fast_reid/configs/CUHKSYSU_DanceTrack/sbs_S50.yml', fast_reid_weights='fast_reid/logs/CUHKSYSU_DanceTrack/sbs_S50/model_final.pth', with_longterm_reid=False, longterm_reid_weight=0.0, longterm_reid_weight_low=0.0, with_longterm_reid_correction=False, longterm_reid_correction_thresh=1.0, longterm_reid_correction_thresh_low=1.0, longterm_bank_length=30, adapfs=False, ECC=False, raw_results_path='exps/permatrack_kitti_test/', out_path=None, dataset='mft25', hp=False, demo_type='image', path='./videos/demo.mp4', demo_dancetrack=False, camid=0, save_result=False, aspect_ratio_thresh=1.6, device='gpu')
+2026-05-11 23:37:01.758 | INFO     | __main__:main:71 - Model Summary: Params: 99.00M, Gflops: 793.21
+2026-05-11 23:37:01.758 | INFO     | yolox.data.datasets.mot:__init__:41 - loading annotations into memory...
+2026-05-11 23:37:01.773 | INFO     | yolox.data.datasets.mot:__init__:41 - Done (t=0.01s)
+2026-05-11 23:37:01.773 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-05-11 23:37:01.774 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-05-11 23:37:01.967 | INFO     | __main__:main:92 - loading checkpoint
+2026-05-11 23:37:02.435 | INFO     | __main__:main:97 - loaded checkpoint done.
+2026-05-11 23:37:02.435 | INFO     | __main__:main:103 - 	Fusing model...
+2026-05-11 23:37:52.553 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\BT-002.txt
+2026-05-11 23:39:09.098 | INFO     | __main__:main:61 - Args: Namespace(expn='mft25_test', name=None, dist_backend='nccl', output_dir='./YOLOX_outputs', dist_url=None, batch_size=1, devices=1, local_rank=0, num_machines=1, machine_rank=0, exp_file='exps/SU-T.py', fp16=True, fuse=True, trt=False, test=True, speed=False, opts=[], ckpt='Checkpoint.pth.tar', conf=0.1, nms=0.7, tsize=None, seed=None, track_thresh=0.6, iou_thresh=0.25, min_hits=3, inertia=0.05, deltat=3, track_buffer=30, match_thresh=0.9, min_box_area=100, gt_type='_val_half', mot20=False, public=False, asso='fishiou', use_byte=True, TCM_first_step=True, TCM_byte_step=True, TCM_first_step_weight=1.0, TCM_byte_step_weight=1.0, with_reid=False, EG_weight_high_score=0.0, EG_weight_low_score=0.0, low_thresh=0.1, high_score_matching_thresh=0.8, low_score_matching_thresh=0.5, alpha=0.8, with_fastreid=False, fast_reid_config='fast_reid/configs/CUHKSYSU_DanceTrack/sbs_S50.yml', fast_reid_weights='fast_reid/logs/CUHKSYSU_DanceTrack/sbs_S50/model_final.pth', with_longterm_reid=False, longterm_reid_weight=0.0, longterm_reid_weight_low=0.0, with_longterm_reid_correction=False, longterm_reid_correction_thresh=1.0, longterm_reid_correction_thresh_low=1.0, longterm_bank_length=30, adapfs=False, ECC=False, raw_results_path='exps/permatrack_kitti_test/', out_path=None, dataset='mft25', hp=False, demo_type='image', path='./videos/demo.mp4', demo_dancetrack=False, camid=0, save_result=False, aspect_ratio_thresh=1.6, device='gpu')
+2026-05-11 23:39:09.677 | INFO     | __main__:main:71 - Model Summary: Params: 99.00M, Gflops: 793.21
+2026-05-11 23:39:09.678 | INFO     | yolox.data.datasets.mot:__init__:41 - loading annotations into memory...
+2026-05-11 23:39:09.693 | INFO     | yolox.data.datasets.mot:__init__:41 - Done (t=0.01s)
+2026-05-11 23:39:09.693 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-05-11 23:39:09.694 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-05-11 23:39:09.892 | INFO     | __main__:main:92 - loading checkpoint
+2026-05-11 23:39:10.369 | INFO     | __main__:main:97 - loaded checkpoint done.
+2026-05-11 23:39:10.369 | INFO     | __main__:main:103 - 	Fusing model...
+2026-05-11 23:39:59.672 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\BT-002.txt
+2026-05-11 23:40:52.337 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\BT-004.txt
+2026-05-11 23:41:46.040 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\MSK-003.txt
+2026-05-11 23:44:59.037 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\PF-002.txt
+2026-05-11 23:50:07.157 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\SN-009.txt
+2026-05-11 23:55:12.981 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\SN-011.txt
+2026-05-11 23:57:36.806 | INFO     | utils.utils:write_results_no_score:32 - save results to ./YOLOX_outputs\mft25_test\mft25_test_test\SN-014.txt
+2026-05-11 23:57:37.498 | INFO     | yolox.evaluators.mot_evaluator:evaluate_prediction:1698 - Evaluate in main process...
+2026-05-11 23:57:39.542 | INFO     | yolox.evaluators.mot_evaluator:evaluate_prediction:1727 - Loading and preparing results...
+2026-05-11 23:57:40.386 | INFO     | yolox.evaluators.mot_evaluator:evaluate_prediction:1727 - DONE (t=0.84s)
+2026-05-11 23:57:40.387 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-05-11 23:57:40.431 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-05-11 23:57:40.487 | ERROR    | yolox.core.launch:launch:90 - An error has been caught in function 'launch', process 'MainProcess' (4640), thread 'MainThread' (8628):
+Traceback (most recent call last):
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 151, in <module>
+    launch(
+    └ <function launch at 0x00000159A81867A0>
+
+> File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\core\launch.py", line 90, in launch
+    main_func(*args)
+    │          └ (╒═══════════════════════╤══════════════════════════════════════════════════════════════════════════════════════════════╕
+    │            │ k...
+    └ <function main at 0x00000159B694F560>
+
+  File "C:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\tools\su_tracker.py", line 122, in main
+    *_, summary = evaluator.evaluate_su_t(
+                  │         └ <function MOTEvaluator.evaluate_su_t at 0x00000159B49C3D80>
+                  └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x00000159BD6AA6D0>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\evaluators\mot_evaluator.py", line 710, in evaluate_su_t
+    eval_results = self.evaluate_prediction(data_list, statistics)
+                   │    │                   │          └ tensor([  996.5468,    90.4991, 15984.0000], device='cuda:0')
+                   │    │                   └ [{'image_id': 1, 'category_id': 1, 'bbox': [1331.10009765625, 423.2250061035156, 98.5499267578125, 203.85000610351562], 'scor...
+                   │    └ <function MOTEvaluator.evaluate_prediction at 0x00000159B49D4360>
+                   └ <yolox.evaluators.mot_evaluator.MOTEvaluator object at 0x00000159BD6AA6D0>
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\evaluators\mot_evaluator.py", line 1728, in evaluate_prediction
+    from yolox.layers import COCOeval_opt as COCOeval
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\layers\__init__.py", line 5, in <module>
+    from .fast_coco_eval_api import COCOeval_opt
+
+  File "c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\layers\fast_coco_eval_api.py", line 13, in <module>
+    from yolox import _C
+
+ImportError: cannot import name '_C' from 'yolox' (c:\Users\KuePuki\Documents\MKA\Sem2\PMML\SU-T\pretrained\yolox\__init__.py)
